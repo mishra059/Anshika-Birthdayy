@@ -1,0 +1,779 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Anshika ❤️</title>
+
+<meta property="og:title" content="Happy Birthday Anshika! ❤️">
+<meta property="og:description" content="Someone has a very special surprise for you. Open it with a smile!">
+<meta property="og:type" content="website">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #240046, #5a189a, #ff70a6);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* WELCOME SCREEN */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    background: linear-gradient(135deg, #240046, #9d4edd, #ff70a6);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+#intro h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    margin-bottom: 20px;
+}
+
+#intro p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+
+    background: white;
+    color: #9d174d;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* MAIN WEBSITE */
+
+#main {
+    display: none;
+    padding: 40px 16px 100px;
+
+    max-width: 850px;
+    margin: auto;
+
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* BIRTHDAY CAKE */
+
+.cake {
+    font-size: 105px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* PHOTO */
+
+.photo-frame {
+    width: min(270px, 75vw);
+    height: min(330px, 92vw);
+
+    margin: 30px auto;
+
+    padding: 9px;
+
+    border-radius: 150px 150px 25px 25px;
+
+    background: linear-gradient(135deg, #ffd6e7, #ffffff, #ff70a6);
+
+    box-shadow: 0 0 35px rgba(255,255,255,.35);
+
+    animation: glow 3s infinite alternate;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 145px 145px 20px 20px;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 15px #ffb3d1;
+    }
+
+    to {
+        box-shadow: 0 0 40px #ffffff;
+    }
+}
+
+/* LETTER */
+
+.letter {
+    background: rgba(255,255,255,.13);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    padding: 32px;
+
+    border-radius: 25px;
+
+    margin: 35px auto;
+
+    text-align: left;
+
+    line-height: 1.95;
+
+    font-size: 16px;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.letter h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ffe0ef;
+}
+
+.letter p {
+    margin-bottom: 19px;
+}
+
+.highlight {
+    color: #ffd6e7;
+    font-weight: bold;
+}
+
+.poetry {
+    background: rgba(255,255,255,.12);
+
+    padding: 24px;
+
+    border-left: 4px solid #ffb3d1;
+
+    border-radius: 12px;
+
+    margin: 25px 0;
+
+    font-style: italic;
+}
+
+.signature {
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 30px;
+    color: #ffe0ef;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+    margin-top: 45px;
+
+    padding: 30px 20px;
+
+    background: rgba(255,255,255,.15);
+
+    border-radius: 25px;
+
+    line-height: 1.9;
+
+    font-size: 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    bottom: 18px;
+    right: 15px;
+
+    z-index: 20;
+
+    background: rgba(255,255,255,.95);
+
+    color: #9d174d;
+
+    padding: 10px 15px;
+
+    border-radius: 50px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+
+    display: none;
+
+    align-items: center;
+    gap: 10px;
+}
+
+.music-player button {
+    padding: 9px 13px;
+    font-size: 13px;
+}
+
+.music-text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+
+    animation: floatUp linear infinite;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONFETTI */
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+
+    #main {
+        padding: 30px 14px 110px;
+    }
+
+    .letter {
+        padding: 23px 18px;
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .cake {
+        font-size: 85px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .photo-frame {
+        width: 230px;
+        height: 280px;
+    }
+
+    .music-player {
+        bottom: 10px;
+        right: 10px;
+        padding: 8px 11px;
+    }
+
+    .music-text {
+        font-size: 11px;
+    }
+
+    .final-message {
+        font-size: 17px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="./birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- WELCOME SCREEN -->
+
+<div id="intro">
+
+    <h1>Hey Anshika! ❤️</h1>
+
+    <p>
+        Someone has a little surprise waiting for you...
+    </p>
+
+    <button onclick="openSurprise()">
+        Open Your Surprise 💌
+    </button>
+
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+    <h1>Happy Birthday Anshika! 🎉</h1>
+
+    <p class="subtitle">
+        Today is all about you. Keep smiling, always! ❤️
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <h2>Make a Wish! ✨</h2>
+
+
+    <!-- ANSHIKA'S PHOTO -->
+
+    <div class="photo-frame">
+
+        <img src="./anshika.jpg"
+             alt="Anshika">
+
+    </div>
+
+    <p style="color:#ffe0ef; margin-bottom:30px;">
+        Someone who makes my world beautiful. ❤️
+    </p>
+
+
+    <!-- COMPLETE PERSONAL LETTER -->
+
+    <div class="letter">
+
+        <h2>A Little Something For You ❤️</h2>
+
+        <p>Hi Anshika,</p>
+
+        <p>
+            How are you? I hope you are doing well.
+        </p>
+
+        <p>
+            But wait, let me wish you a very,
+            very Happy Birthday first! ❤️
+        </p>
+
+        <p>
+            Don't you think this is getting a little
+            too formal? Woh bhi tumhare saath! 😂
+        </p>
+
+        <p>
+            Toh achha suno, tumhe tumhare janamdin ki
+            bahut saari shubhkamnayein, sabse pehle!
+        </p>
+
+        <p>
+            Aur aaj main tumhe ek baat batana chahta hoon...
+            <span class="highlight">I really love you.</span>
+        </p>
+
+        <p>
+            Mujhe nahi pata hum dono kyun mile, kaise mile,
+            but tumse milkar mujhe sach mein samajh aaya
+            ki love kya hota hai.
+        </p>
+
+        <p>
+            Tum bahut pyaari ho, bilkul ek chhote se bachche
+            ki tarah. Tumhari saari harkatein bhi kisi bachche
+            jaisi hi hain. Kabhi-kabhi toh mujhe aisa lagta hai
+            jaise main ek bachcha paal raha hoon! 😂 But trust me,
+            mujhe ismein bhi bahut khushi milti hai.
+        </p>
+
+        <p>
+            I wish ki aaj se tumhari life ki saari problems
+            dheere-dheere khatam ho jaayein aur tumhe woh sab
+            mile jo tum deserve karti ho.
+        </p>
+
+        <p>
+            Ho sakta hai aaj ki problems kal khatam ho jaayein,
+            lekin life mein aage bhi nayi problems aati rahengi.
+            Isliye bas itna hi kahunga ki problems ko apni life
+            ka ek hissa samajhna, unse darna mat. Keep pushing
+            your limits, face them, survive them and keep moving
+            forward. Ek din tum zaroor bahut achha karogi apni
+            life mein. I genuinely believe in you.
+        </p>
+
+        <p>
+            Aur haan, rona thoda kam kiya karo! Mujhe bilkul
+            achha nahi lagta jab tum roti ho. Haste hue bahut
+            pyaari lagti ho, toh chalo ab jaldi se ek smile do! ❤️
+        </p>
+
+
+        <!-- POETRY SECTION -->
+
+        <h3 style="text-align:center; margin:35px 0 20px; color:#ffe0ef;">
+
+            Kuch lines hain tumhare liye... ❤️
+
+        </h3>
+
+        <div class="poetry">
+
+            <p>
+                "Zindagi mein jin cheezon ko lekar main kabhi
+                sochta tha ki kya kabhi unhe mehsoos kar paunga?
+                Kya woh meri kismat mein bhi hain ya nahi?
+            </p>
+
+            <p>
+                Un sabhi ehsaason ka matlab mujhe tumse milkar
+                samajh aaya.
+            </p>
+
+            <p>
+                Tumse milkar jaana ki kisi ka hona kya hota hai,
+                kisi ki fikr karna kya hota hai aur bina kisi
+                wajah ke kisi ke chehre par smile dekhne ki
+                khwahish rakhna kya hota hai."
+            </p>
+
+        </div>
+
+
+        <p>
+            <span class="highlight">Happy Birthday, Anshika! ❤️</span>
+        </p>
+
+        <p>
+            I hope you always keep smiling, keep growing and
+            keep being the person you are.
+        </p>
+
+        <p>
+            And remember, no matter how far Oman is from
+            Prayagraj, you are always close to my heart.
+        </p>
+
+
+        <div class="signature">
+
+            With Lots of Love ❤️
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <div class="final-message">
+
+        <h2 style="margin-bottom:20px;">
+            Once Again, Happy Birthday! 🎂
+        </h2>
+
+        <p>
+            No matter how far Oman is from Prayagraj,
+            you are always close to my heart. ❤️
+        </p>
+
+        <p style="margin-top:20px;">
+            Keep smiling, Anshika! ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- MUSIC PLAYER -->
+
+<div class="music-player" id="musicPlayer">
+
+    <div class="music-text">
+        🎵 Baar Baar Din Ye Aaye
+    </div>
+
+    <button onclick="toggleMusic()" id="musicButton">
+        ⏸ Pause
+    </button>
+
+</div>
+
+
+<script>
+
+/* OPEN SURPRISE */
+
+function openSurprise() {
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("main").style.display = "block";
+
+    document.getElementById("musicPlayer").style.display = "flex";
+
+    startConfetti();
+
+    createHearts();
+
+    const music = document.getElementById("birthdayMusic");
+
+    music.play().then(() => {
+
+        document.getElementById("musicButton").innerHTML = "⏸ Pause";
+
+    }).catch(error => {
+
+        document.getElementById("musicButton").innerHTML = "▶ Play";
+
+        console.log("Music playback error:", error);
+
+    });
+
+}
+
+
+/* MUSIC PLAY / PAUSE */
+
+function toggleMusic() {
+
+    const music = document.getElementById("birthdayMusic");
+
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play().then(() => {
+
+            button.innerHTML = "⏸ Pause";
+
+        }).catch(error => {
+
+            console.log("Music playback error:", error);
+
+        });
+
+    } else {
+
+        music.pause();
+
+        button.innerHTML = "▶ Play";
+
+    }
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️","💗","💕","💖","✨"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9000);
+
+    }, 350);
+
+}
+
+
+/* CONFETTI */
+
+const canvas = document.getElementById("confetti");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+
+function startConfetti() {
+
+    particles = [];
+
+    for (let i = 0; i < 180; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+
+            y: Math.random() * canvas.height - canvas.height,
+
+            size: Math.random() * 8 + 3,
+
+            speed: Math.random() * 4 + 2,
+
+            angle: Math.random() * 360,
+
+            rotation: Math.random() * 10,
+
+            color: [
+
+                "#ff4d6d",
+
+                "#ffd166",
+
+                "#ffffff",
+
+                "#c77dff",
+
+                "#ff85a1"
+
+            ][Math.floor(Math.random() * 5)]
+
+        });
+
+    }
+
+    animateConfetti();
+
+}
+
+
+function animateConfetti() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        ctx.save();
+
+        ctx.translate(p.x, p.y);
+
+        ctx.rotate(p.angle * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+            -p.size / 2,
+            -p.size / 2,
+            p.size,
+            p.size
+        );
+
+        ctx.restore();
+
+        p.y += p.speed;
+
+        p.x += Math.sin(p.angle) * 1.5;
+
+        p.angle += p.rotation;
+
+        if (p.y > canvas.height) {
+
+            p.y = -10;
+
+            p.x = Math.random() * canvas.width;
+
+        }
+
+    });
+
+    requestAnimationFrame(animateConfetti);
+
+}
+
+</script>
+
+</body>
+</html>
+```
